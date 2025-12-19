@@ -1,5 +1,6 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Query
 import tempfile
+
 from app.services.vector_store import VectorStore
 from app.services.document_loader import load_pdf
 from app.services.chunking import chunk_text
@@ -23,4 +24,14 @@ async def upload_document(file: UploadFile = File(...)):
         "pages": len(pages),
         "chunks": len(chunks),
         "status": "embedded"
+    }
+
+@app.get("/search")
+async def search(query: str = Query(...)):
+    results = vector_store.search(query)
+
+    return {
+        "query": query,
+        "top_k": len(results),
+        "results": results
     }
