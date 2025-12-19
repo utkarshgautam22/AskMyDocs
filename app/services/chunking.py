@@ -5,12 +5,14 @@ def chunk_text(
     chunk_size: int = 500,
     overlap: int = 100
 ) -> List[Dict]:
+    if overlap >= chunk_size:
+        raise ValueError("overlap must be smaller than chunk_size to make progress")
 
     chunks = []
 
     for doc in documents:
         text = doc["text"]
-        metadata = doc["metadata"]
+        metadata = doc.get("metadata", {})
 
         start = 0
         while start < len(text):
