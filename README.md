@@ -45,7 +45,7 @@ How to use
 POST a file to `/input`. The endpoint accepts PDF files only and enforces a 10 MB limit (see `MAX_FILE_SIZE_MB` in `app/main.py`). Example using `curl`:
 
 ```bash
-curl -X POST "http://127.0.0.1:8000/input" -F "file=@res/ds.pdf"
+curl -X POST "http://127.0.0.1:8000/input" -F "file=@file.pdf"
 ```
 
 Response contains basic metadata: `filename`, `pages`, `chunks`, and `status`.
@@ -90,10 +90,6 @@ Next steps you might consider
 - Add pagination and better result deduplication for search results.
 - Improve chunking to split on sentence/paragraph boundaries instead of fixed character lengths.
 - Add tests for document loading, chunking, and vector-store operations.
-
-License & attribution
----------------------
-This repository contains example code and is provided as-is. Models and APIs are provided by Hugging Face and other third parties — follow their terms of service when using them.
 
 If you'd like, I can also add a short CONTRIBUTING section or example Postman collection.
 
