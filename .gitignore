@@ -4,3 +4,6 @@ app/services/__pycache__/
 __pycache__/
 *.pyc
 *.pyo
+res
+chroma_db/
+vector_db/
